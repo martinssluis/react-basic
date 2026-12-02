@@ -1,6 +1,7 @@
 import { MeuNome } from "@/app/components/MeuNome";
 import { Hobbies } from "@/app/components/Hobbies";
 import { Imagem } from "@/app/components/Imagem";
+import Link from "next/link";
 
 type PageProps = {
   params: Promise<{
@@ -17,6 +18,11 @@ const Page = async ({ params }: PageProps) => {
   <Hobbies />
   Gosto de:
   <Imagem />
+  
+  <Link className="underline" href="/nivel-0/">
+   Voltar
+  </Link>
+
 </div>
 );
 };
