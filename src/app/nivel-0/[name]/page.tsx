@@ -1,6 +1,6 @@
 import { MeuNome } from "@/app/components/MeuNome";
-import { Hobbies } from "../components/Hobbies";
-import { Imagem } from "../components/Imagem";
+import { Hobbies } from "@/app/components/Hobbies";
+import { Imagem } from "@/app/components/Imagem";
 // export default function Page() {
 //   return <div>Page1</div>;
 // }
