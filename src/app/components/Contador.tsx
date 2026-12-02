@@ -4,22 +4,23 @@ import { useEffect, useState } from "react";
 import { Button } from "./Button";
 
 export const Contador = () => {
-const [contador, setContador] = useState(0);
-const [coisa, setCoisa] = useState("");
 
-useEffect(() => {
-    console.log("State: contador atualizado")
-}, [contador]);
+    const [contador, setContador] = useState(0);
+    const [coisa, setCoisa] = useState("");
 
-useEffect(() => {
-    console.log("State: coisa atualizada")
-}, [coisa]);
+        useEffect(() => {
+            console.log("State: contador atualizado")
+        }, [contador]);
 
-useEffect(() => {
-    console.log("State: contador ou coisa atualizados")
-}, [contador ,coisa]);
+        useEffect(() => {
+            console.log("State: coisa atualizada")
+        }, [coisa]);
 
-    return (
+        useEffect(() => {
+            console.log("State: contador ou coisa atualizados")
+        }, [contador ,coisa]);
+
+return (
       <div className="grid gap-y-4">
         <h2 className="text-2xl">Contador</h2>
         <p>Número atual: {contador}</p>
@@ -77,4 +78,5 @@ useEffect(() => {
         </div>
       </div>
     );
+
 }
