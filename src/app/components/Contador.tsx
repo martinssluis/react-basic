@@ -1,11 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "./Button";
 
 export const Contador = () => {
 const [contador, setContador] = useState(0);
 const [coisa, setCoisa] = useState("");
+
+useEffect(() => {
+    console.log("State: contador atualizado")
+}, [contador]);
+
+useEffect(() => {
+    console.log("State: coisa atualizada")
+}, [coisa]);
+
+useEffect(() => {
+    console.log("State: contador ou coisa atualizados")
+}, [contador ,coisa]);
 
     return (
       <div className="grid gap-y-4">
