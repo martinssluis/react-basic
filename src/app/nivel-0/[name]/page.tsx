@@ -13,12 +13,15 @@ const Page = async ({ params }: PageProps) => {
   const { name } = await params;
 
   return (
-<div>
+<div className="p-4 grid gap-y-4">
   <MeuNome name={name} age={23} birthDate={new Date(2003, 6, 5)} />
   <Hobbies />
-  Gosto de:
+
+  <div>
+  <p>Gosto de: </p>
   <Imagem />
-  
+  </div>
+
   <Link className="underline" href="/nivel-0/">
    Voltar
   </Link>

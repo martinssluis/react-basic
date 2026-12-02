@@ -11,7 +11,7 @@ export const Hobbies= ()=> {
 
     return(
 
-    <>
+    <div>
 
     <p>Estes são meus hobbies:</p>
    <ul className="list-disc pl-10">
@@ -21,6 +21,6 @@ export const Hobbies= ()=> {
     ))}
    </ul>
 
-   </>
+   </div>
     );
 };
