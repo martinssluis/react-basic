@@ -15,7 +15,7 @@ const Page = async ({ params }: PageProps) => {
   console.log("Hello, World!");
 
   return (
-<div className="p-4 grid gap-y-4">
+<div className="grid gap-y-4">
   <MeuNome name={name} age={23} birthDate={new Date(2003, 6, 5)} />
   <Hobbies />
 
