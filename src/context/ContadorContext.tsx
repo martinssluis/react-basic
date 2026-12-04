@@ -29,7 +29,7 @@ export default function ContadorProvider({
   const [contador, setContador] = useState<ContadorType>(null);
 
   useEffect(() => {
-    const contadorSessionStorage = sessionStorage.getItem("contador");
+    const contadorSessionStorage = sessionStorage.getItem("contador") ?? 0;
 
     if(contadorSessionStorage) {
       setContador(+contadorSessionStorage);
@@ -37,7 +37,7 @@ export default function ContadorProvider({
   }, []);
 
   useEffect(() => {
-    if(contador) {
+    if(contador !== null) {
       sessionStorage.setItem("contador", contador.toString());
     }
   }, [contador]);
