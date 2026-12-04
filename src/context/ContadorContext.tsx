@@ -5,12 +5,15 @@ import {
   Dispatch,
   ReactNode,
   SetStateAction,
+  useEffect,
   useState,
 } from "react";
 
+type ContadorType = number | null;
+
 type ContadorContextType = {
-  contador: number;
-  setContador: Dispatch<SetStateAction<number>>;
+  contador: ContadorType;
+  setContador: Dispatch<SetStateAction<ContadorType>>;
 };
 
 export const ContadorContext = createContext<ContadorContextType>({
@@ -23,7 +26,22 @@ export default function ContadorProvider({
 }: {
   children: ReactNode;
 }) {
-  const [contador, setContador] = useState(0);
+  const [contador, setContador] = useState<ContadorType>(null);
+
+  useEffect(() => {
+    const contadorSessionStorage = sessionStorage.getItem("contador");
+
+    if(contadorSessionStorage) {
+      setContador(+contadorSessionStorage);
+    }
+  }, []);
+
+  useEffect(() => {
+    if(contador) {
+      sessionStorage.setItem("contador", contador.toString());
+    }
+  }, [contador]);
+
   return (
     <ContadorContext.Provider value={{ contador, setContador }}>
       {children}
