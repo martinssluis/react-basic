@@ -1,16 +1,10 @@
-type Post = {
-    id: number;
-    title: string;
-    content: string;
-    author: string;
-    date: string;
-    category: string;
-}
+import { PostType } from "@/app/types";
+
 
 export default async function Page() {
     const respose = await fetch("https://api.vercel.app/blog");
 
-    const posts: Post[] = await respose.json();
+    const posts: PostType[] = await respose.json();
 
     console.log(posts[0]);
 
