@@ -15,7 +15,7 @@ export const ContadorGlobal = () => {
             <div className="flex gap-x-2">
               <Button
                 onClick={() => {
-                  setContador((c) => c - 3);
+                  setContador((c) => (c ?? 0) - 3);
                 }}
               >
                 -3
@@ -23,7 +23,7 @@ export const ContadorGlobal = () => {
     
               <Button
                 onClick={() => {
-                  setContador((c) => c - 1);
+                  setContador((c) => (c ?? 0) - 1);
                 }}
               >
                 -1
@@ -31,7 +31,7 @@ export const ContadorGlobal = () => {
     
               <Button
                 onClick={() => {
-                  setContador((c) => c + 1);
+                  setContador((c) => (c ?? 0) + 1);
                 }}
               >
                 +1
@@ -39,7 +39,7 @@ export const ContadorGlobal = () => {
     
               <Button
                 onClick={() => {
-                  setContador((c) => c + 3);
+                  setContador((c) => (c ?? 0) + 3);
                 }}
               >
                 +3
